@@ -1,0 +1,494 @@
+/* ========================================
+   RESET E BASE
+   ======================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: #f5f5f5;
+  color: #333;
+  line-height: 1.6;
+}
+
+a { text-decoration: none; }
+
+/* ========================================
+   VARIÁVEIS DE COR
+   (troca aqui = troca no site inteiro)
+   ======================================== */
+:root {
+  --cor-primaria: #2563eb;
+  --cor-primaria-hover: #1d4ed8;
+  --cor-sucesso: #16a34a;
+  --cor-perigo: #ef4444;
+  --cor-perigo-hover: #dc2626;
+  --cor-neutro: #6b7280;
+  --cor-whatsapp: #25d366;
+  --cor-whatsapp-hover: #1ebe57;
+  --cor-fundo: #f5f5f5;
+  --cor-card: #ffffff;
+  --sombra: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --borda: 1px solid #e5e7eb;
+  --raio: 8px;
+}
+
+/* ========================================
+   HEADER
+   ======================================== */
+.header {
+  background: var(--cor-card);
+  padding: 16px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--sombra);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.header h1 {
+  font-size: 22px;
+  color: var(--cor-primaria);
+}
+
+/* ========================================
+   BOTÕES REUTILIZÁVEIS
+   ======================================== */
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--raio);
+  font-size: 14px;
+  cursor: pointer;
+  color: white;
+  transition: background 0.2s;
+}
+
+.btn-primario { background: var(--cor-primaria); }
+.btn-primario:hover { background: var(--cor-primaria-hover); }
+
+.btn-perigo { background: var(--cor-perigo); }
+.btn-perigo:hover { background: var(--cor-perigo-hover); }
+
+.btn-neutro { background: var(--cor-neutro); }
+.btn-neutro:hover { background: #555; }
+
+.btn-whatsapp { background: var(--cor-whatsapp); }
+.btn-whatsapp:hover { background: var(--cor-whatsapp-hover); }
+
+.btn-pequeno {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* ========================================
+   VITRINE — FILTROS
+   ======================================== */
+.filtros {
+  display: flex;
+  gap: 8px;
+  padding: 16px 24px;
+  flex-wrap: wrap;
+}
+
+.filtro-btn {
+  padding: 8px 16px;
+  border: var(--borda);
+  background: var(--cor-card);
+  border-radius: 20px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.filtro-btn:hover {
+  border-color: var(--cor-primaria);
+  color: var(--cor-primaria);
+}
+
+.filtro-btn.ativo {
+  background: var(--cor-primaria);
+  color: white;
+  border-color: var(--cor-primaria);
+}
+
+/* ========================================
+   VITRINE — GRID DE PRODUTOS
+   ======================================== */
+.produtos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 0 24px 24px;
+}
+
+.card {
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  overflow: hidden;
+  box-shadow: var(--sombra);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+}
+
+.card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.card .sem-imagem {
+  width: 100%;
+  height: 200px;
+  background: #e5e7eb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #999;
+  font-size: 14px;
+}
+
+.card-info {
+  padding: 16px;
+}
+
+.card-info .categoria {
+  font-size: 12px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.card-info h3 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.card-info .preco {
+  font-size: 20px;
+  font-weight: bold;
+  color: var(--cor-sucesso);
+  margin-bottom: 12px;
+}
+
+.btn-adicionar {
+  width: 100%;
+  padding: 10px;
+  background: var(--cor-primaria);
+  color: white;
+  border: none;
+  border-radius: var(--raio);
+  cursor: pointer;
+  font-size: 14px;
+  transition: background 0.2s;
+}
+
+.btn-adicionar:hover {
+  background: var(--cor-primaria-hover);
+}
+
+/* ========================================
+   CARRINHO
+   ======================================== */
+.container {
+  max-width: 800px;
+  margin: 24px auto;
+  padding: 0 24px;
+}
+
+.carrinho-vazio {
+  text-align: center;
+  padding: 60px 20px;
+  color: #999;
+}
+
+.carrinho-vazio a {
+  color: var(--cor-primaria);
+}
+
+.item {
+  background: var(--cor-card);
+  padding: 16px;
+  border-radius: var(--raio);
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: var(--sombra);
+}
+
+.item-info h3 { font-size: 16px; margin-bottom: 4px; }
+.item-info .preco-unit { font-size: 14px; color: #666; }
+
+.item-controles {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.qtd-btn {
+  width: 32px;
+  height: 32px;
+  border: var(--borda);
+  background: white;
+  border-radius: var(--raio);
+  font-size: 18px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s;
+}
+
+.qtd-btn:hover { background: #f0f0f0; }
+
+.quantidade {
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+}
+
+.item-subtotal {
+  font-weight: bold;
+  color: var(--cor-sucesso);
+  min-width: 90px;
+  text-align: right;
+}
+
+.resumo {
+  background: var(--cor-card);
+  padding: 24px;
+  border-radius: var(--raio);
+  margin-top: 24px;
+  box-shadow: var(--sombra);
+}
+
+.resumo-linha {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 12px;
+  font-size: 16px;
+}
+
+.resumo-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 22px;
+  font-weight: bold;
+  padding-top: 12px;
+  border-top: 2px solid #eee;
+  margin-bottom: 20px;
+}
+
+.dados-cliente input {
+  width: 100%;
+  padding: 12px;
+  border: var(--borda);
+  border-radius: var(--raio);
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.btn-finalizar {
+  width: 100%;
+  padding: 14px;
+  background: var(--cor-whatsapp);
+  color: white;
+  border: none;
+  border-radius: var(--raio);
+  font-size: 18px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background 0.2s;
+}
+
+.btn-finalizar:hover {
+  background: var(--cor-whatsapp-hover);
+}
+
+/* ========================================
+   ADMIN — LOGIN
+   ======================================== */
+.login-page {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--cor-fundo);
+}
+
+.login-box {
+  background: var(--cor-card);
+  padding: 40px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-box h1 {
+  margin-bottom: 24px;
+  text-align: center;
+  font-size: 24px;
+}
+
+.login-box input {
+  width: 100%;
+  padding: 12px;
+  margin-bottom: 16px;
+  border: var(--borda);
+  border-radius: var(--raio);
+  font-size: 16px;
+}
+
+.login-box button {
+  width: 100%;
+  padding: 12px;
+  font-size: 16px;
+}
+
+.erro {
+  color: var(--cor-perigo);
+  text-align: center;
+  margin-top: 12px;
+  display: none;
+}
+
+/* ========================================
+   ADMIN — DASHBOARD
+   ======================================== */
+.admin-body { padding: 20px; }
+
+.form-produto {
+  background: var(--cor-card);
+  padding: 24px;
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  margin-bottom: 24px;
+}
+
+.form-produto h2 { margin-bottom: 16px; font-size: 18px; }
+
+.form-grupo {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.form-grupo input,
+.form-grupo select,
+.form-grupo textarea {
+  width: 100%;
+  padding: 10px;
+  border: var(--borda);
+  border-radius: var(--raio);
+  font-size: 14px;
+}
+
+.form-grupo textarea {
+  grid-column: 1 / -1;
+  resize: vertical;
+}
+
+.form-acoes { display: flex; gap: 8px; }
+
+.tabela-container {
+  background: var(--cor-card);
+  border-radius: var(--raio);
+  box-shadow: var(--sombra);
+  overflow-x: auto;
+}
+
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #eee; }
+th { background: #f8f9fa; font-size: 14px; color: #666; }
+td { font-size: 14px; }
+
+.msg-vazio {
+  padding: 24px;
+  text-align: center;
+  color: #999;
+}
+
+/* ========================================
+   RESPONSIVIDADE MOBILE
+   ======================================== */
+@media (max-width: 768px) {
+  /* Header */
+  .header { padding: 12px 16px; }
+  .header h1 { font-size: 18px; }
+
+  /* Filtros */
+  .filtros { padding: 12px 16px; }
+  .filtro-btn { padding: 6px 12px; font-size: 12px; }
+
+  /* Grid de produtos */
+  .produtos-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+    padding: 0 16px 16px;
+  }
+  .card img, .card .sem-imagem { height: 150px; }
+  .card-info { padding: 12px; }
+  .card-info .preco { font-size: 18px; }
+
+  /* Carrinho */
+  .container { padding: 0 16px; }
+  .item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .item-controles {
+    width: 100%;
+    justify-content: space-between;
+  }
+  .item-subtotal { min-width: auto; }
+
+  /* Admin */
+  .form-grupo {
+    grid-template-columns: 1fr;
+  }
+
+  /* Tabela vira cards no mobile */
+  table, thead, tbody, th, td, tr {
+    display: block;
+  }
+  thead { display: none; }
+  tr {
+    margin-bottom: 12px;
+    border: var(--borda);
+    border-radius: var(--raio);
+    padding: 12px;
+  }
+  td {
+    padding: 4px 0;
+    border: none;
+    text-align: right;
+  }
+  td::before {
+    content: attr(data-label);
+    float: left;
+    font-weight: bold;
+    color: #666;
+  }
+}
+
+@media (max-width: 400px) {
+  .produtos-grid {
+    grid-template-columns: 1fr;
+  }
+}

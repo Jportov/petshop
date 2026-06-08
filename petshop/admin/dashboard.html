@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PetShop - Painel de Produtos</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="admin-body">
+
+  <header class="header">
+    <h1>Painel de Produtos</h1>
+    <button id="btn-sair" class="btn btn-perigo btn-pequeno">Sair</button>
+  </header>
+
+  <div class="form-produto">
+    <h2 id="form-titulo">Novo Produto</h2>
+    <div class="form-grupo">
+      <input type="text" id="nome" placeholder="Nome do produto">
+      <input type="number" id="preco" placeholder="Preço" step="0.01" min="0">
+      <select id="categoria">
+        <option value="">Selecione a categoria</option>
+        <option value="racao">Ração</option>
+        <option value="brinquedo">Brinquedo</option>
+        <option value="higiene">Higiene</option>
+        <option value="acessorio">Acessório</option>
+        <option value="medicamento">Medicamento</option>
+      </select>
+      <input type="text" id="imagemUrl" placeholder="URL da imagem (opcional)">
+      <textarea id="descricao" rows="3" placeholder="Descrição do produto"></textarea>
+    </div>
+    <div class="form-acoes">
+      <button id="btn-salvar" class="btn btn-primario">Salvar Produto</button>
+      <button id="btn-cancelar" class="btn btn-neutro" style="display:none;">Cancelar Edição</button>
+    </div>
+  </div>
+
+  <div class="tabela-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>Categoria</th>
+          <th>Preço</th>
+          <th>Ativo</th>
+          <th>Ações</th>
+        </tr>
+      </thead>
+      <tbody id="lista-produtos">
+        <tr><td colspan="5" class="msg-vazio">Carregando produtos...</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <script type="module" src="../js/admin.js"></script>
+
+</body>
+</html>
